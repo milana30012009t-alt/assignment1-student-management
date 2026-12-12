@@ -1,10 +1,12 @@
 public class Student {
+    // Student data (private for encapsulation)
     private String name;
     private String id;
     private String major;
     private double gpa;
     private int credits;
 
+    // Creates a student, GPA and credits start from 0
     public Student(String name, String id, String major) {
         this.name = name;
         this.id = id;
@@ -13,13 +15,14 @@ public class Student {
         this.credits = 0;
     }
 
+    // Getters and setters (setters check the data)
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
         if (name == null || name.isEmpty()) {
-            System.out.println("Error - Invalid Name:  " + name);
+            System.out.println("Error - Invalid Name: " + name);
             return;
         }
         this.name = name;
@@ -65,6 +68,7 @@ public class Student {
         this.credits = credits;
     }
 
+    // Adds credits (only positive numbers)
     public void addCredits(int c) {
         if (c <= 0) {
             System.out.println("Error - Invalid Credits: " + c);
@@ -73,6 +77,7 @@ public class Student {
         credits += c;
     }
 
+    // Sets a new GPA if it is between 0 and 4
     public void updateGPA(double newGPA) {
         if (newGPA < 0 || newGPA > 4) {
             System.out.println("Error - Invalid Gpa: " + newGPA);
@@ -81,10 +86,12 @@ public class Student {
         this.gpa = newGPA;
     }
 
+    // Returns true if GPA is 3.5 or higher
     public boolean isHonors() {
         return gpa >= 3.5;
     }
 
+    // Returns all student info as text
     @Override
     public String toString() {
         return "Student{" +
