@@ -4,7 +4,8 @@ public class Student {
     private String major;
     private double gpa;
     private int credits;
-    public Student(String name,String id,String major) {
+
+    public Student(String name, String id, String major) {
         this.name = name;
         this.id = id;
         this.major = major;
@@ -17,7 +18,7 @@ public class Student {
     }
 
     public void setName(String name) {
-        if(name == null|| name.isEmpty()){
+        if (name == null || name.isEmpty()) {
             System.out.println("Error - Invalid Name:  " + name);
             return;
         }
@@ -45,7 +46,7 @@ public class Student {
     }
 
     public void setGpa(double gpa) {
-        if(gpa<0 || gpa>4){
+        if (gpa < 0 || gpa > 4) {
             System.out.println("Error - Invalid GPA: " + gpa);
             return;
         }
@@ -57,29 +58,30 @@ public class Student {
     }
 
     public void setCredits(int credits) {
-        if(credits<0){
+        if (credits < 0) {
             System.out.println("Error - Invalid Credits: " + credits);
             return;
         }
         this.credits = credits;
     }
-    public void addCredits(int c){
-    if(c<=0){
-        System.out.println("Error - Invalid Credits: " + c);
-        return;
-    }
+
+    public void addCredits(int c) {
+        if (c <= 0) {
+            System.out.println("Error - Invalid Credits: " + c);
+            return;
+        }
         credits += c;
     }
 
-    public void updateGPA(double newGPA){
-        if(newGPA<0 || newGPA>4){
+    public void updateGPA(double newGPA) {
+        if (newGPA < 0 || newGPA > 4) {
             System.out.println("Error - Invalid Gpa: " + newGPA);
             return;
         }
         this.gpa = newGPA;
     }
 
-    public boolean isHonors(){
+    public boolean isHonors() {
         return gpa >= 3.5;
     }
 
