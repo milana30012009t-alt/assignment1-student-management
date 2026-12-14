@@ -32,7 +32,7 @@ public class Course {
         if (countStudents == 0) {
             return 0;
         }
-        return sumGPA / countStudents;
+        return Math.round(sumGPA / countStudents * 100) / 100.0;
     }
 
     // Finds the student with the most credits
